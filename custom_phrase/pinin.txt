@@ -125,10 +125,10 @@
 风格	fg
 
 打过	dag
-到	dao
-都用	douy
-都能	doun
-都是	dous
+到	dau
+都用	deuy
+都能	deun
+都是	deus
 但是	ds
 但	dw
 等会	dnh
@@ -218,9 +218,10 @@
 好听	hjt
 好了	hjl
 好久	hjj
-号	hao
+号	hau
 后	hk
 后面	hkm
+候选项	hxx
 很	hn
 很想	hnxj
 回	hue
@@ -353,7 +354,7 @@ van不van	vbv
 离谱	lp
 裂开了	lkl
 怪怪的	ggd
-口牙	kouia
+口牙	keuia
 康康	krkr
 何意味	hiu
 豪	hauf

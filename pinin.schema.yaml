@@ -277,8 +277,6 @@ speller:
     - erase/^hm[dfjkv]?$/    
 
     - derive/^an([dfjkv]?)$/w$1/
-    - derive/ao([dfjkv]?)$/au$1/
-    - derive/ou([dfjkv]?)$/eu$1/
     - derive/^([bpmf])g([dfjkv]?)$/$1ug$2/
     - derive/^([dtnlgkhjqxzcsr]|zh|ch|sh)g([dfjkv]?)$/$1n$2/
     - derive/ig([dfjkv]?)$/in$1/

@@ -28,6 +28,8 @@ RULES = [
     (re.compile(r'iou$'),           r'iu'),
     (re.compile(r'uai$'),           r'ui'),
     (re.compile(r'uei$'),           r'ue'),
+    (re.compile(r'ao$'),            r'au'),
+    (re.compile(r'ou$'),            r'eu'),
     (re.compile(r'^([jqx])i(.+)$'), r'\1\2'),
 ]
 
