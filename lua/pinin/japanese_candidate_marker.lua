@@ -1,6 +1,6 @@
 local ROMAJI = require("pinin/romaji")
 
-local MARK = "、"
+local MARK = "､"
 
 local Top = {}
 
