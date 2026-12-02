@@ -31,7 +31,7 @@ speller:
     # hu→fu、hwa→fwa
     - derive/^h(u|w[aiueo])$/f$1/
     # fwa→fa
-    - derive/^fw([aueo])$/f$1/
+    - derive/^fw([aieo])$/f$1/
     # ra→la、rya→lya
     - derive/^r(y?[aiueo])$/l$1/
 

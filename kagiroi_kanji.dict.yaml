@@ -11,8 +11,8 @@ name: kagiroi_kanji
 version: 20250715
 sort: original
 import_tables:
-  - kagiroi_kaomoji
-  - kagiroi_symbols
+  - dicts/jp/kagiroi_kaomoji
+  - dicts/jp/kagiroi_symbols
 ...
 
 亜	あ

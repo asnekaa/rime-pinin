@@ -18,14 +18,14 @@ sort: by_weight
 空落落的	kug lo lo de
 空落落的	kug lau lau de
 # 「阿房宫」的注音争议比较大
-阿房宫	e pr gug
-阿房宫	a pr gug
-阿房宫	e fr gug
-阿房宫	a fr gug
-阿房宫赋	e pr gug fu
-阿房宫赋	a pr gug fu
-阿房宫赋	e fr gug fu
-阿房宫赋	a fr gug fu
+阿房宫	e pv gug
+阿房宫	a pv gug
+阿房宫	e fv gug
+阿房宫	a fv gug
+阿房宫赋	e pv gug fu
+阿房宫赋	a pv gug fu
+阿房宫赋	e fv gug fu
+阿房宫赋	a fv gug fu
 # 「伯伯」方言
 伯伯	bo bo
 伯伯	bai bai
@@ -49,19 +49,19 @@ sort: by_weight
 欲走还留	y zeu hai liu
 欲走还留	y zeu huw liu
 # 「斜」的协音读法
-远上寒山石径斜	yw shr hw shw shi jg xe
-远上寒山石径斜	yw shr hw shw shi jg xa
+远上寒山石径斜	yw shv hw shw shi jg xe
+远上寒山石径斜	yw shv hw shw shi jg xa
 # 「骑」目前统读 qi
 坐骑	zo qi
 坐骑	zo ji
 铁骑	tie qi
 铁骑	tie ji
-铁骑突出刀枪鸣	tie qi tu chu dau qr mig
-铁骑突出刀枪鸣	tie ji tu chu dau qr mig
+铁骑突出刀枪鸣	tie qi tu chu dau qv mig
+铁骑突出刀枪鸣	tie ji tu chu dau qv mig
 一骑绝尘	i qi jue chn
 一骑绝尘	i ji jue chn
-一骑当千	i qi dr qw
-一骑当千	i ji dr qw
+一骑当千	i qi dv qw
+一骑当千	i ji dv qw
 一骑红尘妃子笑	i qi hug chn fei zi xo
 一骑红尘妃子笑	i ji hug chn fei zi xo
 走单骑	zeu dw qi
@@ -80,12 +80,12 @@ sort: by_weight
 蔚山	ue shw
 蔚山市	y shw shi
 蔚山市	ue shw shi
-蔚山广域市	y shw gur y shi
-蔚山广域市	ue shw gur y shi
+蔚山广域市	y shw guv y shi
+蔚山广域市	ue shw guv y shi
 韩国蔚山	hw go y shw
 韩国蔚山	hw go ue shw
-蔚山工厂	y shw gug chr
-蔚山工厂	ue shw gug chr
+蔚山工厂	y shw gug chv
+蔚山工厂	ue shw gug chv
 蔚山现代	y shw xw dai
 蔚山现代	ue shw xw dai
 # 「街」的粤语和东北话读音及常见的两种写法
@@ -103,15 +103,15 @@ sort: by_weight
 郭明錤	go mig ji
 郭明錤	go mig qi
 # 「镐 gao hao」的发音，多为韩国人名，不知道 🤷‍♂️，词库里为 gao，这里额外加上 hao 音
-李昌镐	li chr hau
+李昌镐	li chv hau
 曹世镐	cau shi hau
-张镐哲	zhr gau zhe
-姜成镐	jr chg hau
-姜镐童	jr hau tug
-张镐濂	zhr hau liw
+张镐哲	zhv gau zhe
+姜成镐	jv chg hau
+姜镐童	jv hau tug
+张镐濂	zhv hau liw
 李敏镐	li min hau
 李陈镐	li chn hau
-赵亮镐	zhau lir hau
+赵亮镐	zhau liv hau
 郑俊镐	zhg jun hau
 
 
@@ -130,17 +130,17 @@ sort: by_weight
 说服	sho fu
 说服	shue fu
 道行	dau hg
-道行	dau hr
-模样	mu ir
-模样	mo ir
-有模有样	iu mu iu ir
-有模有样	iu mo iu ir
-一模一样	i mu i ir
-一模一样	i mo i ir
-装模作样	zhur mu zo ir
-装模作样	zhur mo zo ir
-人模狗样	rn mu geu ir
-人模狗样	rn mo geu ir
+道行	dau hv
+模样	mu iv
+模样	mo iv
+有模有样	iu mu iu iv
+有模有样	iu mo iu iv
+一模一样	i mu i iv
+一模一样	i mo i iv
+装模作样	zhuv mu zo iv
+装模作样	zhuv mo zo iv
+人模狗样	rn mu geu iv
+人模狗样	rn mo geu iv
 模板	mu bw
 模板	mo bw
 阿弥陀佛	e mi to fo
@@ -153,16 +153,16 @@ sort: by_weight
 刹帝利	sha di li
 给予	ji y
 给予	gei y
-槟榔	big lr
-槟榔	bin lr
-张柏芝	zhr bo zhi
-张柏芝	zhr bai zhi
+槟榔	big lv
+槟榔	bin lv
+张柏芝	zhv bo zhi
+张柏芝	zhv bai zhi
 藤蔓	tg uw
 藤蔓	tg mw
-弄堂	lug tr
-弄堂	nug tr
+弄堂	lug tv
+弄堂	nug tv
 心宽体胖	xn kuw ti pw
-心宽体胖	xn kuw ti pr
+心宽体胖	xn kuw ti pv
 埋怨	mw yw
 埋怨	mai yw
 虚与委蛇	xy y ue i
@@ -191,14 +191,14 @@ sort: by_weight
 贾平凹	ja pig au
 雪佛兰	xue fu lw
 雪佛兰	xue fo lw
-强劲	qr jg
-强劲	qr jn
+强劲	qv jg
+强劲	qv jn
 胴体	dug ti
 胴体	tug ti
-力能扛鼎	li ng gr dig
-力能扛鼎	li ng kr dig
-鸭绿江	ia lu jr
-鸭绿江	ia ly jr
+力能扛鼎	li ng gv dig
+力能扛鼎	li ng kv dig
+鸭绿江	ia lu jv
+鸭绿江	ia ly jv
 大腹便便	da fu piw piw
 大腹便便	da fu biw biw
 卡脖子	qa bo zi
@@ -215,7 +215,7 @@ sort: by_weight
 螺蛳粉	lo shi fn
 调换	dio huw
 调换	tio huw
-太行山	tai hr shw
+太行山	tai hv shw
 太行山	tai xg shw
 歇斯底里	xe si di li
 歇斯底里	je si di li
@@ -229,11 +229,11 @@ sort: by_weight
 殷红	in hug
 暖和	nuw ho
 暖和	nuw he
-模棱两可	mo lg lir ke
-模棱两可	mo lig lir ke
-鄱阳湖	po ir hu
-鄱阳湖	pw ir hu
-鄱阳湖	bo ir hu
+模棱两可	mo lg liv ke
+模棱两可	mo lig liv ke
+鄱阳湖	po iv hu
+鄱阳湖	pw iv hu
+鄱阳湖	bo iv hu
 脖颈	bo gg
 脖颈	bo jg
 脖颈儿	bo gg er
@@ -292,8 +292,8 @@ sort: by_weight
 饮鸩止渴	in ju zhi ke
 饮鸩解渴	in zhn je ke
 饮鸩解渴	in ju je ke
-宫商角徵羽	gug shr jue zhi y
-宫商角徵羽	gug shr jo zhi y
+宫商角徵羽	gug shv jue zhi y
+宫商角徵羽	gug shv jo zhi y
 氙气灯	xw qi dg
 氙气灯	shw qi dg
 氙气大灯	xw qi da dg
@@ -343,7 +343,7 @@ sort: by_weight
 温庭筠	un tig yn
 温庭筠	un tig jun
 朱祐樘	zhu iu chg
-朱祐樘	zhu iu tr
+朱祐樘	zhu iu tv
 关卡	guw qa
 关卡	guw ka	1000
 三昧真火	sw mei zhn ho
@@ -378,8 +378,8 @@ sort: by_weight
 酪氨酸	lo an suw
 没食子	mo shi zi
 没食子	mei shi zi
-裳凤蝶	chr fg die
-裳凤蝶	shr fg die
+裳凤蝶	chv fg die
+裳凤蝶	shv fg die
 白𬶨豚	bai ji tun
 白𬶨豚	bai qi tun
 桡骨	rau gu
@@ -436,8 +436,8 @@ sort: by_weight
 一语成谶	i y chg zhn
 甑糕	zg gau
 甑糕	jg gau
-着想	zho xr
-着想	zhau xr
+着想	zho xv
+着想	zhau xv
 胳肢窝	ga zhi o
 胳肢窝	ge zhi o
 潏河	jue he
@@ -455,21 +455,21 @@ sort: by_weight
 拗口	au keu
 拗口	niu keu
 蚌埠	bg bu
-蚌埠	br bu
+蚌埠	bv bu
 秘鲁	bi lu
 秘鲁	mi lu
 炽热	chi re
 炽热	zhi re
 裨益	bi i
 裨益	pi i
-刚愎自用	gr bi zi yg
-刚愎自用	gr fu zi yg
+刚愎自用	gv bi zi yg
+刚愎自用	gv fu zi yg
 戛然而止	ja rw er zhi
 戛然而止	ga rw er zhi
 一叶扁舟	i ie piw zheu
 一叶扁舟	i ie biw zheu
-博闻强识	bo un qr zhi
-博闻强识	bo un qr shi
+博闻强识	bo un qv zhi
+博闻强识	bo un qv shi
 贲临	bi lin
 贲临	bn lin
 倾轧	qg ia
@@ -484,18 +484,18 @@ sort: by_weight
 唾手可得	chue sheu ke de
 吸吮	xi shun
 吸吮	xi yn
-心广体胖	xn gur ti pw
-心广体胖	xn gur ti pr
+心广体胖	xn guv ti pw
+心广体胖	xn guv ti pv
 星宿	xg xu
 星宿	xg su
 赝品	iw pin
 赝品	ig pin
 一曝十寒	i pu shi hw
 一曝十寒	i bau shi hw
-粗犷	cu gur
-粗犷	cu kur
-巷道	hr dau
-巷道	xr dau
+粗犷	cu guv
+粗犷	cu kuv
+巷道	hv dau
+巷道	xv dau
 恫吓	dug he
 恫吓	tug xa
 诡谲	gue jue
@@ -506,20 +506,20 @@ sort: by_weight
 阴霾	in li
 噱头	xue teu
 噱头	jy teu
-商贾	shr gu
-商贾	shr ja
+商贾	shv gu
+商贾	shv ja
 剽悍	pio hw
 剽悍	bio hw
 淙淙	cug cug
 淙淙	zug zug
 整饬	zhg chi
-整饬	zhg shr
+整饬	zhg shv
 捯饬	dau chi
-捯饬	dau shr
+捯饬	dau shv
 谬论	miu lun
 谬论	mio lun
-面面相觑	miw miw xr qy
-面面相觑	miw miw xr xy
+面面相觑	miw miw xv qy
+面面相觑	miw miw xv xy
 恪守	ke sheu
 恪守	ge sheu
 角逐	jue zhu
@@ -535,7 +535,7 @@ sort: by_weight
 肄业	i ie
 肄业	si ie
 瞠目结舌	chg mu je she
-瞠目结舌	tr mu je she
+瞠目结舌	tv mu je she
 谄媚	chw mei
 谄媚	xw mei
 不啻	bu chi
@@ -557,9 +557,9 @@ sort: by_weight
 别介	bie je
 甭价	bg je
 甭介	bg je
-血脉贲张	xue mai bn zhr
-血脉偾张	xue mai fn zhr
-血脉喷张	xue mai pn zhr
+血脉贲张	xue mai bn zhv
+血脉偾张	xue mai fn zhv
+血脉喷张	xue mai pn zhv
 契诃夫	qi he fu
 契科夫	qi ke fu
 凑合	ceu he
@@ -590,14 +590,14 @@ sort: by_weight
 两个人
 两个飞
 两个戈
-两个厶	lir ge si
-两个厶	lir ge meu
+两个厶	liv ge si
+两个厶	liv ge meu
 两个又
 两个香
 两个面
 两个兀
 两个女
-两个𡥦	lir ge ni
+两个𡥦	liv ge ni
 两个臣
 两个巾
 两个左
@@ -605,11 +605,11 @@ sort: by_weight
 两个来
 两个凡
 两个夕
-两个彐	lir ge ji
-两个𢎘	lir ge hw
-两个魚	lir ge y
+两个彐	liv ge ji
+两个𢎘	liv ge hw
+两个魚	liv ge y
 两个明
-两个朿	lir ge ci
+两个朿	liv ge ci
 两个乂
 两个曰
 两个尸
@@ -621,7 +621,7 @@ sort: by_weight
 两个吉
 两个马
 两个卅
-两个巛	lir ge chuw
+两个巛	liv ge chuw
 两个止
 两个比
 两个言
@@ -629,13 +629,13 @@ sort: by_weight
 两个牛
 两个余
 两个束
-两个罒	lir ge mu
-两个㐅	lir ge u
+两个罒	liv ge mu
+两个㐅	liv ge u
 两个金
 两个木
 两个水
 两个火
-两个風	lir ge fg
+两个風	liv ge fg
 两个石
 两个口
 两个日
@@ -645,20 +645,20 @@ sort: by_weight
 两个百
 两个耳
 两个山
-两个屮	lir ge che
-两个屮	lir ge cau
+两个屮	liv ge che
+两个屮	liv ge cau
 两个廿
-两个卄	lir ge niw
+两个卄	liv ge niw
 两个虫
 两个虎
-两个龍	lir ge lug
-两个馬	lir ge ma
+两个龍	liv ge lug
+两个馬	liv ge ma
 两个犬
 两个人
 两个入
 两个习
-两个卪	lir ge je
-两个㔾	lir ge je
+两个卪	liv ge je
+两个㔾	liv ge je
 两个几
 两个乙
 两个大
@@ -680,16 +680,16 @@ sort: by_weight
 两个女
 两个又
 两个支
-两个隻	lir ge zhi
+两个隻	liv ge zhi
 两个古
 两个吉
 两个舌
 两个言
 两个户
 两个启
-两个來	lir ge lai
-两个桼	lir ge qi
-两个旡	lir ge ji
+两个來	liv ge lai
+两个桼	liv ge qi
+两个旡	liv ge ji
 两个夕
 两个歹
 两个匕
@@ -706,16 +706,16 @@ sort: by_weight
 两个竟
 两个竞
 两个兄
-两个見	lir ge jw
-两个貝	lir ge bei
+两个見	liv ge jw
+两个貝	liv ge bei
 两个辛
 两个瓜
 两个呆
 两个果
 两个鸟
 两个巢
-两个禺	lir ge y
-两个巿	lir ge fu
+两个禺	liv ge y
+两个巿	liv ge fu
 两个句
 两个奇
 两个真
@@ -729,25 +729,25 @@ sort: by_weight
 两个示
 两个至
 两个生
-两个車	lir ge che
-两个車	lir ge jy
+两个車	liv ge che
+两个車	liv ge jy
 两个足
-两个區	lir ge qy
+两个區	liv ge qy
 两个香
-两个隹	lir ge zhue
+两个隹	liv ge zhue
 两个牟
 两个豕
-两个𠂢	lir ge pai
-两个畐	lir ge fu
-两个㣇	lir ge i
+两个𠂢	liv ge pai
+两个畐	liv ge fu
+两个㣇	liv ge i
 两个邑
-两个堯	lir ge io
+两个堯	liv ge io
 两个秉
-两个倉	lir ge cr
-两个東	lir ge dug
+两个倉	liv ge cv
+两个東	liv ge dug
 两个善
-两个僉	lir ge qw
-两个齒	lir ge chi
+两个僉	liv ge qw
+两个齒	liv ge chi
 两个喜
 两个走
 两个止
@@ -759,7 +759,7 @@ sort: by_weight
 两个不
 两个龙
 两个乞
-两个夋	lir ge qun
+两个夋	liv ge qun
 两个天
 # 三叠字
 三个生
@@ -866,7 +866,7 @@ sort: by_weight
 三个亇	sw ge ge
 三个竹
 三个罒	sw ge mu
-三个羗	sw ge qr
+三个羗	sw ge qv
 三个老
 三个月
 三个至

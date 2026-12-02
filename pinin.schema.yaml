@@ -14,6 +14,10 @@ schema:
     https://github.com/asnekaa/rime-pinin.git
   dependencies:
     - melt_eng        # 英文输入，作为次翻译器挂载到拼音方案
+    - kagiroi
+    - kagiroi_romaji
+    - kagiroi_kanji
+    - kagiroi_matrix
 
 
 # 开关
@@ -60,6 +64,7 @@ engine:
     - lua_translator@*lunar              # 农历
     - lua_translator@*uuid               # UUID
     - table_translator@custom_phrase     # 自定义短语 custom_phrase.txt
+    - lua_translator@*kagiroi.kagiroi_translator # 日文候选（罗马字仅用于内部查询）
     - table_translator@melt_eng          # 英文输入
     - table_translator@cn_en             # 中英混合词汇
     - table_translator@radical_lookup    # 部件拆字反查
@@ -70,6 +75,7 @@ engine:
     - lua_translator@*pinin.numeric_candidate  # 纯数字原样候选
   filters:
     - lua_filter@*pinin.custom_phrase_marker
+    - lua_filter@*pinin.japanese_candidate_marker
     - lua_filter@*corrector                         # 错音错字提示
     - reverse_lookup_filter@radical_reverse_lookup  # 部件拆字滤镜
     - lua_filter@*autocap_filter                    # 英文自动大写
@@ -175,6 +181,14 @@ translator:
     - xform/(?<=[A-Z])\s(?=[A-Z])//  # 消除大写字母之间的空格
   # dictionary_exclude: [肏屄, 鸡巴]  # 如有屏蔽 NSFW 词汇需求 librime >= 1.14.0 等价于从 .dict.yaml 中删除对应词条，但不影响组句和用户词库。
 
+# 日文 translator 保留原始罗马字输入，只在 Kagiroi 查询时转换为假名。
+kagiroi:
+  translator:
+    romaji_input: true
+    input_mapping: []
+  gikun:
+    enable: false
+
 
 # 次翻译器，英文
 melt_eng:
@@ -189,7 +203,7 @@ melt_eng:
 # 中英混合词汇
 cn_en:
   dictionary: ""
-  user_dict: en_dicts/cn_en
+  user_dict: dicts/en/cn_en
   db_class: stabledb
   enable_completion: true
   enable_sentence: false

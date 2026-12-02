@@ -7,7 +7,7 @@ version: 20241204
 sort: by_weight
 use_preset_vocabulary: false
 import_tables:
-  - kagiroi.mozc
-  - kagiroi.nico
-  - kagiroi.manual
+  - dicts/jp/kagiroi.mozc
+  - dicts/jp/kagiroi.nico
+  - dicts/jp/kagiroi.manual
 ...

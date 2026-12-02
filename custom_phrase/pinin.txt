@@ -29,7 +29,7 @@
 的话	dh
 的时候	dsh
 了	l
-咯	lv
+咯	ll
 
 零	0
 
@@ -69,7 +69,7 @@
 为	ue
 为啥	us
 玩	uw
-忘了	url
+忘了	uvl
 文件	uj
 文件夹	ujj
 问题	ut
@@ -84,7 +84,7 @@
 变	biw
 
 不	bu
-不一样	biir
+不一样	biiv
 不要	bio
 不用	by
 不把	bba
@@ -96,6 +96,7 @@
 不会吧	bhb
 不就	bj
 不就行了	bjxl
+不就是	bjs
 不想	bxj
 不像	bxk
 不行	bx
@@ -146,6 +147,7 @@
 哪	nj
 哪有	njiu
 哪里	njli
+哪个	njge
 哪些	njx
 那	nk
 那样	nki
@@ -155,6 +157,7 @@
 那就	nkj
 那些	nkx
 那种	nkz
+那是	nks
 怎	zn
 怎样	zi
 怎么	zm
@@ -169,7 +172,7 @@
 这些	zhx
 这是	zhs
 这时	zhsf
-这张	zhzhr
+这张	zhzhv
 这种	zhzh
 只	zj
 只能	zjn
@@ -194,12 +197,14 @@
 搞	gau
 搞过	gaug
 感觉	gj
+刚想	gvxj
 跟	gn
 根本	gb
 
 可以	ki
 可以的	kid
 可能	kn
+可行	kx
 可是	ks
 看看	kk
 肯定	kd
@@ -218,6 +223,7 @@
 好听	hjt
 好了	hjl
 好久	hjj
+好想	hjxj
 号	hau
 后	hk
 后面	hkm
@@ -227,6 +233,7 @@
 回	hue
 回听	huet
 会	h
+会有	hiu
 会吧	hb
 
 加	ja
@@ -236,10 +243,12 @@
 结果	jeg
 就	j
 就要	jio
+就有	jiu
 就用	jy
 就能	jn
 就好	jhj
 就会	jh
+就写	jxe
 就像	jxk
 就行	jx
 就行了	jxl
@@ -253,6 +262,8 @@
 居然	jr
 觉得	jd
 
+前面	qwm
+
 写	xe
 写为	xeue
 写在	xez
@@ -261,12 +272,13 @@
 现在	xz
 想	xj
 想像	xjxk
-想象	xjxr
+想象	xjxv
 想在	xjz
 像	xk
 像是	xks
 行	x
 行吧	xb
+行不	xbu
 行吗	xm
 行了	xl
 
@@ -302,7 +314,7 @@
 是吗	sm
 是什么	ssm
 事	shi
-试试	ssv
+试试	ssl
 视频	sp
 啥意思	shais
 删了	shwl
@@ -331,7 +343,6 @@ Turing Complete	TC
 夜羊社	iis
 拔作	bazo
 蓝白碗	lbu
-萝莉	ll
 萝莉	loli
 萝莉控	llk
 绪山真寻	xszx
@@ -356,7 +367,7 @@ van不van	vbv
 怪怪的	ggd
 口牙	keuia
 康康	krkr
-何意味	hiu
+何意味	heiue
 豪	hauf
 豪德	haud
 豪庭	haut

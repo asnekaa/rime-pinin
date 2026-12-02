@@ -4,7 +4,6 @@
 !/opencc/kagiroi_emoji.txt
 /default.yaml
 /kagiroi.dict.yaml
-/kagiroi.ico
 /kagiroi.manual.dict.yaml
 /kagiroi.mozc.dict.yaml
 /kagiroi.nico.dict.yaml

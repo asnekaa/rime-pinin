@@ -72,10 +72,38 @@ local function collapse_vowels(s)
     return table.concat(out), changed
 end
 
+local function candidate_surface(text)
+    return text:match("^(.-)|%-?%d+ %-?%d+$") or text
+end
+
+Top.collapse_vowels = collapse_vowels
+
+function Top.make_userdict_candidate(mem, seg, text, reading, candidate_type, preedit, quality)
+    local entry = DictEntry()
+    entry.preedit = preedit or ""
+    entry.text = text .. "|1920 1920"
+    entry.custom_code = kagiroi.append_trailing_space(reading)
+
+    local phrase = Phrase(mem, "kagiroi_lex", seg.start, seg._end, entry):toCandidate()
+    local candidate = ShadowCandidate(phrase, candidate_type, text, "")
+    if quality then
+        candidate.quality = quality
+    end
+    return candidate
+end
+
 function Top.init(env)
+    env.initial_quality = env.engine.schema.config:get_double("translator/initial_quality") or 1.2
+    env.mem = Memory(env.engine, Schema("kagiroi"))
     env.xlator = kagiroi.Thunk(function()
         return Component.Translator(env.engine, Schema("kagiroi"), "translator", "script_translator")
     end)
+end
+
+function Top.fini(env)
+    env.mem:disconnect()
+    env.mem = nil
+    env.xlator = nil
 end
 
 function Top.func(input, seg, env)
@@ -101,14 +129,23 @@ function Top.func(input, seg, env)
             if not cand then
                 break
             end
-            if cand.text == katakana then
-                yield(cand)
+            if candidate_surface(cand.text) == katakana then
+                if cand.text == katakana then
+                    yield(cand)
+                else
+                    local candidate = ShadowCandidate(cand, "kagiroi_pinin_long", katakana, cand.comment or "")
+                    candidate.quality = cand.quality
+                    yield(candidate)
+                end
                 return
             end
         end
     end
 
-    yield(Candidate("kagiroi_pinin_long", seg.start, seg._end, katakana, ""))
+    local candidate = Top.make_userdict_candidate(
+        env.mem, seg, katakana, reading, "kagiroi_pinin_long", "", env.initial_quality
+    )
+    yield(candidate)
 end
 
 return Top

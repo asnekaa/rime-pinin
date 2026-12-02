@@ -2,9 +2,8 @@ patch:
   # 方案列表
   schema_list:
     - schema: pinin
-    - schema: kagiroi
 
-  menu/page_size: 6 # 候选词个数
+  menu/page_size: 7 # 候选词个数
 
   # 方案选单相关
   switcher/hotkeys:

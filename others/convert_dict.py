@@ -19,7 +19,7 @@ RULES = [
     (re.compile(r'^n(g?)$'),        r'en\1'),
     (re.compile(r'ng$'),            r'g'),
     (re.compile(r'^(.+)an$'),       r'\1w'),
-    (re.compile(r'^(.+)ag$'),       r'\1r'),
+    (re.compile(r'^(.+)ag$'),       r'\1v'),
     (re.compile(r'^(.+)e([ng])$'),  r'\1\2'),
     (re.compile(r'iu$'),            r'iou'),
     (re.compile(r'ui$'),            r'uei'),
@@ -45,16 +45,16 @@ TONE_MAP = {
     'ḿ': ('m', 2), 'm̀': ('m', 4),
 }
 
-TONE_MARKS = 'dfjkv'
+TONE_MARKS = 'dfjkl'
 
 MANUAL_OVERRIDES = {
-    ('哦', 'o'): 'ou',
-    ('噢', 'o'): 'ao',
+    ('哦', 'o'): 'eu',
+    ('噢', 'o'): 'au',
 }
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 RIME_ROOT = SCRIPT_DIR.parent
-DICT_DIR = RIME_ROOT / 'dicts'
+DICT_DIR = RIME_ROOT / 'dicts' / 'cn'
 DICT_SOURCES = (
     RIME_ROOT / 'rime-ice' / 'cn_dicts',
     RIME_ROOT / 'rime-wanxiang-data' / 'dicts',
@@ -176,7 +176,7 @@ def sync_dicts() -> int:
         print(f'  {source.name}: {len(found)} 个')
 
     if not staged:
-        print('  没有找到来源词库，dicts 保持原样')
+        print('  没有找到来源词库，dicts/cn 保持原样')
         return 0
 
     removed = 0
@@ -266,7 +266,7 @@ def convert_file(path: Path, dry_run: bool) -> int:
 def main() -> None:
     parser = argparse.ArgumentParser(description='把词库拼音列转成 Pinin 编码。')
     parser.add_argument('--dry-run', action='store_true', help='只统计会改多少条，不写文件')
-    parser.add_argument('--no-sync', action='store_true', help='不删除/复制 dicts，直接在现有文件上改')
+    parser.add_argument('--no-sync', action='store_true', help='不删除/复制 dicts/cn，直接在现有文件上改')
     args = parser.parse_args()
 
     if not DICT_DIR.is_dir():
@@ -278,7 +278,7 @@ def main() -> None:
         print()
 
     if not args.no_sync:
-        print('同步来源词库 → dicts')
+        print('同步来源词库 → dicts/cn')
         sync_dicts()
         print()
 
