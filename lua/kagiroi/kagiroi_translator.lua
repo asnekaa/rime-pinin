@@ -4,169 +4,22 @@
 -- version: 0.2.1
 -- author: kuroame
 local kagiroi = require("kagiroi/kagiroi")
-local long_vowel = require("pinin/long_vowel")
-local romaji = require("pinin/romaji")
+local romaji_translator = require("pinin/romaji_translator")
 
 local Top = {}
 local viterbi = require("kagiroi/kagiroi_viterbi")
--- The current Kagiroi romaji dictionary has no spellings longer than four letters.
-local MAX_ROMAJI_SPELLING_LENGTH = 4
-
-local function query_romanization(spelling, env)
-    local cached = env.romaji_cache[spelling]
-    if cached ~= nil then
-        return cached or nil
-    end
-
-    local pseudo_seg = Segment(0, #spelling)
-    pseudo_seg.tags = Set {"kagiroi"}
-    local xlation = env.romaji_xlator:query(spelling, pseudo_seg)
-    if xlation then
-        local next_cand, iter = xlation:iter()
-        while true do
-            local cand = next_cand(iter)
-            if not cand then
-                break
-            end
-            if cand._end == #spelling and romaji.is_mora(cand.text) then
-                env.romaji_cache[spelling] = cand.text
-                return cand.text
-            end
-        end
-    end
-
-    env.romaji_cache[spelling] = false
-    return nil
-end
-
-local function romaji_to_hiragana(input, env)
-    local spelling = string.lower(input)
-    if not string.match(spelling, "^[a-z']+$") then
-        return nil
-    end
-
-    local output = {}
-    local index = 1
-    while index <= #spelling do
-        local current = spelling:sub(index, index)
-        local following = spelling:sub(index + 1, index + 1)
-
-        if current == "'" then
-            return nil
-        elseif current == "n" then
-            if following == "'" then
-                output[#output + 1] = "ん"
-                index = index + 2
-            elseif following == "" or not string.match(following, "[aeiouy]") then
-                output[#output + 1] = "ん"
-                index = index + 1
-            else
-                local matched = false
-                for length = math.min(#spelling - index + 1, MAX_ROMAJI_SPELLING_LENGTH), 1, -1 do
-                    local kana = query_romanization(spelling:sub(index, index + length - 1), env)
-                    if kana then
-                        output[#output + 1] = kana
-                        index = index + length
-                        matched = true
-                        break
-                    end
-                end
-                if not matched then
-                    return nil
-                end
-            end
-        elseif current == following and current == "v" then
-            local kana = query_romanization("vv", env)
-            if not kana then
-                return nil
-            end
-            output[#output + 1] = kana
-            index = index + 2
-        elseif current == following
-            and string.match(current, "[bcdfghjklmpqrstvwxyz]")
-            and current ~= "y"
-            and current ~= "w" then
-            output[#output + 1] = "っ"
-            index = index + 1
-        else
-            local matched = false
-            for length = math.min(#spelling - index + 1, MAX_ROMAJI_SPELLING_LENGTH), 1, -1 do
-                local kana = query_romanization(spelling:sub(index, index + length - 1), env)
-                if kana then
-                    output[#output + 1] = kana
-                    index = index + length
-                    matched = true
-                    break
-                end
-            end
-            if not matched then
-                return nil
-            end
-        end
-    end
-
-    return table.concat(output)
-end
-
-local function user_commit_count(env, reading, text)
-    if not reading or reading == "" then
-        return 0
-    end
-    env.mem:user_lookup(reading .. " 	", true)
-    local next_entry, iter = env.mem:iter_user()
-    local count = 0
-    while true do
-        local entry = next_entry(iter)
-        if not entry then
-            break
-        end
-        local surface = string.match(entry.text, "^(.-)|%-?%d+ %-?%d+$") or entry.text
-        if surface == text then
-            count = math.max(count, entry.commit_count or 0)
-        end
-    end
-    return count
-end
-
-local function yield_candidate(candidate, env)
-    if env.romaji_input then
-        candidate.quality = env.romaji_quality
-    end
-    if env.romaji_seen then
-        if env.romaji_seen[candidate.text] then
-            return
-        end
-        env.romaji_seen[candidate.text] = true
-    end
-    if env.buffered then
-        env.buffered[#env.buffered + 1] = {
-            candidate = candidate,
-            index = #env.buffered + 1,
-            reading = env.current_reading,
-        }
-        return
-    end
-    yield(candidate)
-end
 
 -- build rime candidates
-local function make_kana_candidate(seg, text, reading, env)
-    local entry = DictEntry()
-    entry.preedit = ""
-    entry.text = text .. "|1920 1920"
-    entry.custom_code = kagiroi.append_trailing_space(reading)
-    local phrase = Phrase(env.mem, "kagiroi_lex", seg.start, seg._end, entry):toCandidate()
-    return ShadowCandidate(phrase, "kagiroi", text, "")
-end
-
 local function lex2cand(seg, lex, env, comment)
     local dest_hiragana_str = lex.surface
     local preedit = ""
     local start = seg.start
     local _end = seg.start + #dest_hiragana_str
+
     if env.romaji_input then
         _end = seg._end
     end
+
     local new_entry = DictEntry()
     new_entry.preedit = preedit
     -- save the lex data in entry text
@@ -174,18 +27,26 @@ local function lex2cand(seg, lex, env, comment)
     -- just use hiragana str as custom code
     new_entry.custom_code = kagiroi.append_trailing_space(dest_hiragana_str)
     local new_cand = Phrase(env.mem, "kagiroi_lex", start, _end, new_entry):toCandidate()
-    return ShadowCandidate(new_cand, "kagiroi", lex.candidate, comment or "")
+    local candidate = ShadowCandidate(new_cand, "kagiroi", lex.candidate, comment or "")
+    candidate.quality = env.initial_quality
+    return candidate
+end
+
+local function yield_candidate(candidate, env, cost)
+    if env.collecting then
+        env.buffered[#env.buffered + 1] = {
+            candidate = candidate,
+            reading = env.current_reading,
+            cost = cost,
+        }
+    else
+        yield(candidate)
+    end
 end
 
 function Top.init(env)
-    env.romaji_input = env.engine.schema.config:get_bool("kagiroi/translator/romaji_input") or false
-    if env.romaji_input then
-        env.romaji_quality = env.engine.schema.config:get_double("translator/initial_quality") or 1.2
-        env.romaji_xlator = Component.Translator(
-            env.engine, Schema("kagiroi_romaji"), "translator", "script_translator"
-        )
-        env.romaji_cache = {}
-    end
+    romaji_translator.init(env)
+
     env.kanji_xlator = kagiroi.Thunk(function()
             return Component.Translator(env.engine, Schema('kagiroi_kanji'), "translator", "script_translator")
     end)
@@ -264,18 +125,13 @@ function Top.init(env)
     env.sentence_size = env.engine.schema.config:get_int("kagiroi/translator/sentence/size") or 2
 
     -- gikun support
-    env.gikun_enable = env.engine.schema.config:get_bool("kagiroi/gikun/enable")
-    if env.gikun_enable == nil then
-        env.gikun_enable = true
-    end
+    env.gikun_enable = env.engine.schema.config:get_bool("kagiroi/gikun/enable") or true
     env.gikun_delimiter = env.engine.schema.config:get_string("kagiroi/gikun/delimiter") or ";"
 end
 
 function Top.fini(env)
     env.mem:disconnect()
     env.pseudo_xlator = nil
-    env.romaji_xlator = nil
-    env.romaji_cache = nil
     env.delete_notifier:disconnect()
     env.viterbi = nil
     collectgarbage()
@@ -289,53 +145,23 @@ function Top.func(input, seg, env)
     if env.gikun_enable then
         Top.gikun(input, seg, env)
     end
-
-    if env.romaji_input then
-        local kana = romaji_to_hiragana(input, env)
-        if not kana then
-            return
-        end
-        env.romaji_seen = {}
-        env.buffered = {}
-        local projected = env.mapping_projection:apply(kana, true)
-        Top.henkan(input, projected, seg, env)
-
-        local long_vowel_reading, changed = long_vowel.collapse_vowels(kana)
-        if changed then
-            projected = env.mapping_projection:apply(long_vowel_reading, true)
-            Top.henkan(input, projected, seg, env)
-        end
-
-        local buffered = env.buffered
-        env.buffered = nil
-
-        for _, item in ipairs(buffered) do
-            item.commit_count = user_commit_count(env, item.reading, item.candidate.text)
-        end
-        table.sort(buffered, function(a, b)
-            if a.commit_count ~= b.commit_count then
-                return a.commit_count > b.commit_count
-            end
-            return a.index < b.index
-        end)
-        for _, item in ipairs(buffered) do
-            yield(item.candidate)
-        end
-    else
-        local projected = env.mapping_projection:apply(input, true)
-        Top.henkan(input, projected, seg, env)
+    if romaji_translator.run(input, seg, env, Top.henkan, Top.henkan_long) then
+        return
     end
+
+    local projected = env.mapping_projection:apply(input, true)
+    Top.henkan(input, projected, seg, env)
 end
 
 function Top.henkan(input, projected, seg, env)
     local trimmed = kagiroi.trim_non_kana_trailing(projected)
-    env.current_reading = trimmed
     if env.gikun_enable then
         trimmed = string.gsub(trimmed, env.gikun_delimiter .. ".*$", "")
     end
     if trimmed == "" then
         return
     end
+    env.current_reading = trimmed
     local katakana = env.engine.context:get_option("katakana")
     local hw_katakana = env.engine.context:get_option("hw_katakana")
     if katakana or hw_katakana then
@@ -348,26 +174,9 @@ function Top.henkan(input, projected, seg, env)
     local sentence_size = env.sentence_size
     local sentence = iter()
     while sentence ~= nil and sentence_size > 0 do
-        yield_candidate(lex2cand(seg, sentence, env), env)
+        yield_candidate(lex2cand(seg, sentence, env), env, sentence.cost)
         sentence = iter()
         sentence_size = sentence_size - 1
-    end
-
-    if env.romaji_input then
-        yield_candidate(make_kana_candidate(seg, trimmed, trimmed, env), env)
-
-        local katakana_text = env.hira2kata_opencc():convert(trimmed)
-        if katakana_text ~= trimmed then
-            yield_candidate(make_kana_candidate(seg, katakana_text, trimmed, env), env)
-        end
-
-        local kanji_iter = Top.kanji(trimmed, seg, env)
-        for kanji in kanji_iter do
-            if kanji.surface == trimmed then
-                yield_candidate(lex2cand(seg, kanji, env), env)
-            end
-        end
-        return
     end
 
     -- find the best n prefixes for partial selecting,
@@ -384,7 +193,7 @@ function Top.henkan(input, projected, seg, env)
                 kanji = kanji_iter()
             elseif phrase.cost > KANJI_CANDIDATE_COST_THRESHOLD_0 then
                 if kanji.surface == trimmed and phrase.surface ~= trimmed then
-                    yield(lex2cand(seg, kanji, env))
+                    yield_candidate(lex2cand(seg, kanji, env), env)
                     kanji = kanji_iter()
                 else
                     break
@@ -421,26 +230,22 @@ function Top.katakana(input, trimmed, seg, is_half_width, env)
     if is_half_width then
         local katakana_halfwidth_str_trimmed = env.hira2kata_halfwidth_opencc():convert(trimmed)
         local katakana_halfwidth_str = env.hira2kata_halfwidth_opencc():convert(input)
-        return long_vowel.make_userdict_candidate(
-            env.mem, seg, katakana_halfwidth_str_trimmed, trimmed, "kagiroi", katakana_halfwidth_str,
-            env.romaji_quality
-        )
+        local katakana_halfwidth_cand = Candidate("kagiroi", seg.start, seg._end, katakana_halfwidth_str_trimmed, "")
+        katakana_halfwidth_cand.preedit = katakana_halfwidth_str
+        katakana_halfwidth_cand.quality = env.initial_quality
+        return katakana_halfwidth_cand
     else
         local katakana_str_trimmed = env.hira2kata_opencc():convert(trimmed)
         local katakana_str = env.hira2kata_opencc():convert(input)
-        return long_vowel.make_userdict_candidate(
-            env.mem, seg, katakana_str_trimmed, trimmed, "kagiroi", katakana_str, env.romaji_quality
-        )
+        local katakana_cand = Candidate("kagiroi", seg.start, seg._end, katakana_str_trimmed, "")
+        katakana_cand.preedit = katakana_str
+        katakana_cand.quality = env.initial_quality
+        return katakana_cand
     end
 end
 
 function Top.kanji(input, seg, env)
-    local query_seg = seg
-    if env.romaji_input then
-        query_seg = Segment(seg.start, seg.start + #input)
-        query_seg.tags = Set {"kagiroi"}
-    end
-    local xlation = env.kanji_xlator():query(input, query_seg)
+    local xlation = env.kanji_xlator():query(input, seg)
     if not xlation then
         return function() return nil end
     end
@@ -460,6 +265,33 @@ function Top.kanji(input, seg, env)
                 }
                 return lex
             end
+        end
+    end
+end
+
+function Top.henkan_long(input, reading, seg, env)
+    env.current_reading = reading
+
+    env.mem:dict_lookup(reading, false, 999999)
+    local next_entry, iter = env.mem:iter_dict()
+
+    while true do
+        local entry = next_entry(iter)
+        if not entry then
+            break
+        end
+
+        local surface, left_id, right_id = string.match(entry.text, "(.+)|(-?%d+) (-?%d+)")
+
+        if surface then
+            local cost = math.floor(100000000 * math.exp(entry.weight) + 0.5)
+            local lex = {
+                candidate = surface,
+                left_id = tonumber(left_id) or 1920,
+                right_id = tonumber(right_id) or 1920,
+                surface = reading,
+            }
+            yield_candidate(lex2cand(seg, lex, env), env, cost)
         end
     end
 end

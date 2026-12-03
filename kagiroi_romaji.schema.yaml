@@ -28,10 +28,6 @@ speller:
     - derive/^xy([aueo])$/x$1/
     # tsa→ca
     - derive/^ts([aiueo])$/c$1/
-    # hu→fu、hwa→fwa
-    - derive/^h(u|w[aiueo])$/f$1/
-    # fwa→fa
-    - derive/^fw([aieo])$/f$1/
     # ra→la、rya→lya
     - derive/^r(y?[aiueo])$/l$1/
 

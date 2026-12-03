@@ -71,7 +71,9 @@
 玩	uw
 忘了	uvl
 文件	uj
+文件名	ujm
 文件夹	ujj
+主文件夹	zujj
 问题	ut
 
 把	ba
@@ -86,8 +88,10 @@
 不	bu
 不一样	biiv
 不要	bio
+不应该	big
 不用	by
 不把	bba
+不对	bd
 不能	bn
 不过	bg
 不改	bgaij
@@ -132,9 +136,11 @@
 都是	deus
 但是	ds
 但	dw
+当然	dr
 等会	dnh
 对	due
 对吧	dueb
+对不对	dbd
 对吗	duem
 对了	duel
 东西	dx
@@ -170,6 +176,7 @@
 这个	zhge
 这下	zhxa
 这些	zhx
+这次	zhc
 这是	zhs
 这时	zhsf
 这张	zhzhv
@@ -210,6 +217,7 @@
 肯定	kd
 
 还	hf
+还有用	hfiuy
 还没	hfm
 还能	hfn
 还会	hfh

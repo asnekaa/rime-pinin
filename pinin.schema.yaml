@@ -44,6 +44,7 @@ engine:
     - lua_processor@*select_character  # 以词定字
     - ascii_composer
     - recognizer
+    - lua_processor@*pinin.kana_commit  # Ctrl+U/I 直接上屏假名
     - key_binder
     - speller
     - punctuator
@@ -215,7 +216,7 @@ cn_en:
 # 自定义短语：custom_phrase.txt
 custom_phrase:
   dictionary: ""
-  user_dict: custom_phrase/pinin  # 可以修改这里，改成自己的 txt 文件
+  user_dict: custom_phrase  # 可以修改这里，改成自己的 txt 文件
   db_class: stabledb        # 只读数据库，无法动态调频；设为 tabledb 可以动态调频
   enable_completion: false  # 补全提示
   enable_sentence: false    # 禁止造句
@@ -280,6 +281,10 @@ editor:
 
 
 # 拼写设定
+abc_segmentor:
+  extra_tags:
+    - kagiroi
+
 speller:
   # 如果不想让什么标点直接上屏，可以加在 alphabet，或者编辑标点符号为两个及以上的映射
   alphabet: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA1234567890

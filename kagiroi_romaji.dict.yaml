@@ -59,8 +59,6 @@ columns:
 た	ta
 ち	ti
 つ	tu
-つ	tsu
-つ	cu
 て	te
 と	to
 だ	da
@@ -171,11 +169,16 @@ columns:
 りぇ	rye
 りょ	ryo
 
-ふぁ	hwa
-ふぃ	hwi
-ふぅ	hwu
-ふぇ	hwe
-ふぉ	hwo
+つぁ	tsa
+つぃ	tsi
+つ	tsu
+つぇ	tse
+つぉ	tso
+ふぁ	fa
+ふぃ	fi
+ふ	fu
+ふぇ	fe
+ふぉ	fo
 
 うぁ	wha
 うぃ	whi
@@ -187,23 +190,3 @@ columns:
 ゔ	bhu
 ゔぇ	bhe
 ゔぉ	bho
-
-っk	kk
-っg	gg
-っs	ss
-っz	zz
-っt	tt
-っd	dd
-っh	hh
-っb	bb
-っp	pp
-っm	mm
-っy	yy
-っr	rr
-っw	ww
-っf	ff
-っl	ll
-っj	jj
-っq	qq
-っx	xx
-っc	cc
