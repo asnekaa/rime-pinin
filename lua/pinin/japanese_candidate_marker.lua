@@ -9,6 +9,8 @@ function Top.init(env)
     local delimiter = env.engine.schema.config:get_string("speller/delimiter")
     env.delimiter = delimiter and delimiter:sub(1, 1) ~= "" and delimiter:sub(1, 1) or " "
     convert.init(env)
+    env.kanji_reading_lookup = ReverseLookup("kagiroi_kanji")
+    env.kanji_reading_cache = {}
 end
 
 function Top.func(input, env)
@@ -24,7 +26,7 @@ function Top.func(input, env)
                 local genuine = cand:get_genuine()
                 local target = genuine or cand
 
-                target.preedit = display.format(env, preedit) .. MARK
+                target.preedit = display.format(env, preedit, cand.text) .. MARK
             end
         end
 

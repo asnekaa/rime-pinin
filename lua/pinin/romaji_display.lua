@@ -64,8 +64,150 @@ local function group(tokens)
     return groups
 end
 
-function M.format(env, text)
-    local groups = group(convert.tokens(env, text))
+local function han_characters(text)
+    local chars = {}
+    local count = 0
+
+    for _, code in utf8.codes(text) do
+        if not (
+            (code >= 0x3400 and code <= 0x4DBF)
+            or (code >= 0x4E00 and code <= 0x9FFF)
+            or (code >= 0xF900 and code <= 0xFAFF)
+            or (code >= 0x20000 and code <= 0x2FA1F)
+            or (code >= 0x30000 and code <= 0x323AF)
+        ) then
+            return nil
+        end
+
+        chars[#chars + 1] = utf8.char(code)
+        count = count + 1
+    end
+
+    return count > 0 and chars or nil
+end
+
+local function readings_for(env, character)
+    local cached = env.kanji_reading_cache[character]
+    if cached then
+        return cached
+    end
+
+    local readings = {}
+    local seen = {}
+    local result = env.kanji_reading_lookup:lookup(character)
+
+    if result then
+        for reading in result:gmatch("%S+") do
+            if not seen[reading] then
+                readings[#readings + 1] = reading
+                seen[reading] = true
+            end
+        end
+    end
+
+    env.kanji_reading_cache[character] = readings
+    return readings
+end
+
+local function align_readings(env, characters, kana)
+    local memo = {}
+
+    local function find(character_index, kana_index)
+        if character_index > #characters then
+            if kana_index > #kana then
+                return {}
+            end
+            return nil
+        end
+
+        local key = character_index .. ":" .. kana_index
+        if memo[key] ~= nil then
+            return memo[key] or nil
+        end
+
+        for _, reading in ipairs(readings_for(env, characters[character_index])) do
+            if kana:sub(kana_index, kana_index + #reading - 1) == reading then
+                local remainder = find(character_index + 1, kana_index + #reading)
+                if remainder then
+                    local aligned = { reading }
+                    for _, item in ipairs(remainder) do
+                        aligned[#aligned + 1] = item
+                    end
+                    memo[key] = aligned
+                    return aligned
+                end
+            end
+        end
+
+        memo[key] = false
+        return nil
+    end
+
+    return find(1, 1)
+end
+
+local function group_by_readings(tokens, readings)
+    local groups = {}
+    local token_index = 1
+
+    for _, reading in ipairs(readings) do
+        local parts = {}
+        local kana = ""
+
+        while #kana < #reading do
+            local token = tokens[token_index]
+            if not token or not token.kana then
+                return nil
+            end
+
+            kana = kana .. token.kana
+            if reading:sub(1, #kana) ~= kana then
+                return nil
+            end
+
+            parts[#parts + 1] = token.text
+            token_index = token_index + 1
+        end
+
+        if kana ~= reading then
+            return nil
+        end
+
+        groups[#groups + 1] = { text = table.concat(parts) }
+    end
+
+    if token_index <= #tokens then
+        return nil
+    end
+
+    return groups
+end
+
+function M.format(env, text, candidate_text)
+    local tokens = convert.tokens(env, text)
+    local groups
+    local characters = candidate_text and han_characters(candidate_text)
+
+    if characters and #characters > 1 then
+        local kana = {}
+        local valid = true
+        for _, token in ipairs(tokens) do
+            if not token.kana then
+                valid = false
+                break
+            end
+            kana[#kana + 1] = token.kana
+        end
+
+        if valid then
+            local readings = align_readings(env, characters, table.concat(kana))
+            if readings then
+                groups = group_by_readings(tokens, readings)
+            end
+        end
+    end
+
+    groups = groups or group(tokens)
     local chunks = {}
 
     for _, grp in ipairs(groups) do
