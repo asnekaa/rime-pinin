@@ -121,6 +121,7 @@
 没用	my
 没问题	mut
 没事	ms
+没事了	msl
 每	meij
 
 发现	fx
@@ -243,6 +244,7 @@
 会	h
 会有	hiu
 会吧	hb
+会是	hs
 
 加	ja
 加点	jadiw
@@ -308,9 +310,12 @@
 算了	skl
 
 之后	zhk
+着	zl
 真	zhnd
 真的	zhndd
 正常	zc
+
+除了	chul
 
 时	sf
 时候	sfh
