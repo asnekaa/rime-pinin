@@ -13,23 +13,22 @@ columns:
   - code
   - weight
 ...
-ぁ	av
-ぃ	iv
-ぅ	uv
-ぇ	ev
-ぉ	ov
-ゃ	yav
-ぃ	yiv
-ゅ	yuv
-ぃぇ	yev
-ょ	yov
-ゎ	wav
-ぅ	wuv
-ゕ	kav
-ゖ	kev
-っ	tuv
-っ	tsuv
-っ	cuv
+ぁ	ca
+ぃ	ci
+ぅ	cu
+ぇ	ce
+ぉ	co
+ゃ	cya
+ぃ	cyi
+ゅ	cyu
+ぃぇ	cye
+ょ	cyo
+ゎ	cwa
+ぅ	cwu
+ゕ	cka
+ゖ	cke
+っ	ctu
+っ	ctsu
 
 あ	a
 い	i
@@ -59,6 +58,7 @@ columns:
 た	ta
 ち	ti
 つ	tu
+つ  tsu
 て	te
 と	to
 だ	da
@@ -169,11 +169,6 @@ columns:
 りぇ	rye
 りょ	ryo
 
-つぁ	tsa
-つぃ	tsi
-つ	tsu
-つぇ	tse
-つぉ	tso
 ふぁ	fa
 ふぃ	fi
 ふ	fu

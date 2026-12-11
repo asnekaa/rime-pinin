@@ -26,8 +26,6 @@ speller:
     - derive/^s(i|y[aiueo])$/x$1/
     # xya→xa
     - derive/^xy([aueo])$/x$1/
-    # tsa→ca
-    - derive/^ts([aiueo])$/c$1/
     # ra→la、rya→lya
     - derive/^r(y?[aiueo])$/l$1/
 

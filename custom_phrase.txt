@@ -101,12 +101,14 @@
 不就	bj
 不就行了	bjxl
 不就是	bjs
+不写	bxe
 不想	bxj
 不像	bxk
 不行	bx
 不信	bxn
 不需要	bxi
 不在	bz
+不算	bsk
 不只是	bzjs
 不是	bs
 不然	br
@@ -307,12 +309,14 @@
 所有	siu
 虽然	sr
 算	sk
+算不算	skbsk
 算了	skl
 
 之后	zhk
 着	zl
 真	zhnd
 真的	zhndd
+正在	zz
 正常	zc
 
 除了	chul
@@ -386,6 +390,8 @@ van不van	vbv
 豪庭	haut
 好欸	hjei
 好怪哦	hgo
+好看的	hkd	1
+好康的	hkd
 好好	hjhj
 好好笑	hhx
 好家伙	hjh
